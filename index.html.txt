@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy New Year Laiba ??</title>
+
+<style>
+body{
+  margin:0;
+  font-family:Segoe UI, sans-serif;
+  background:linear-gradient(135deg,#ff758c,#ff7eb3);
+  color:white;
+  text-align:center;
+  overflow:hidden;
+}
+.screen{
+  display:none;
+  height:100vh;
+  padding:30px;
+}
+.screen.active{
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+}
+.cartoon{font-size:90px;animation:bounce 2s infinite;}
+.heart{font-size:60px;cursor:pointer;animation:pulse 1.5s infinite;}
+.gift{font-size:80px;cursor:not-allowed;opacity:.5;}
+.gift.active{cursor:pointer;opacity:1;animation:shake 1.5s infinite;}
+
+button{
+  margin-top:25px;
+  padding:14px 28px;
+  border:none;
+  border-radius:30px;
+  background:white;
+  color:#ff4d6d;
+  font-size:1rem;
+  cursor:pointer;
+}
+
+#countdown{font-size:2rem;margin-top:20px;}
+.hearts{position:fixed;width:100%;height:100%;pointer-events:none;}
+.heart-float{position:absolute;bottom:-20px;font-size:24px;animation:floatUp 6s linear infinite;}
+
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-15px)}}
+@keyframes pulse{0%{transform:scale(1)}50%{transform:scale(1.2)}100%{transform:scale(1)}}
+@keyframes shake{0%{transform:rotate(0)}25%{transform:rotate(5deg)}50%{transform:rotate(-5deg)}75%{transform:rotate(5deg)}100%{transform:rotate(0)}}
+@keyframes floatUp{from{transform:translateY(0);opacity:1}to{transform:translateY(-110vh);opacity:0}}
+</style>
+</head>
+
+<body>
+
+<div class="hearts" id="hearts"></div>
+
+<!-- Screen 1 -->
+<div class="screen active" id="s1">
+  <div class="cartoon">??</div>
+  <h1>Hey Laiba ??</h1>
+  <p>I made something special just for you ?</p>
+  <button onclick="go(1)">Start ??</button>
+</div>
+
+<!-- Screen 2 -->
+<div class="screen" id="s2">
+  <h1>Tap the Heart ??</h1>
+  <div class="heart" onclick="document.getElementById('msg').style.display='block'">??</div>
+  <p id="msg" style="display:none;margin-top:20px;">You are my favorite blessing ??</p>
+  <button onclick="go(2)">Next ??</button>
+</div>
+
+<!-- Screen 3 Countdown -->
+<div class="screen" id="s3">
+  <div class="cartoon">???</div>
+  <h1>Countdown to New Year</h1>
+  <div id="countdown">Loading...</div>
+</div>
+
+<!-- Screen 4 Gift -->
+<div class="screen" id="s4">
+  <h1>Open Your Gift ??</h1>
+  <div id="gift" class="gift" onclick="openGift()">??</div>
+  <p id="giftMsg" style="display:none;margin-top:20px;">
+    Happy New Year Laiba ??<br>
+    I want every new year with you.
+  </p>
+</div>
+
+<script>
+function go(n){
+  document.getElementById('s'+n).classList.remove('active');
+  document.getElementById('s'+(n+1)).classList.add('active');
+}
+
+// Countdown logic
+const target = new Date(new Date().getFullYear()+1,0,1);
+const timer = setInterval(()=>{
+  const now = new Date();
+  const diff = target - now;
+
+  if(diff <= 0){
+    clearInterval(timer);
+    document.getElementById('countdown').innerText = "?? Happy New Year! ??";
+    setTimeout(()=>{
+      document.getElementById('s3').classList.remove('active');
+      document.getElementById('s4').classList.add('active');
+      document.getElementById('gift').classList.add('active');
+    },1500);
+    return;
+  }
+
+  const h = Math.floor(diff/1000/60/60);
+  const m = Math.floor((diff/1000/60)%60);
+  const s = Math.floor((diff/1000)%60);
+  document.getElementById('countdown').innerText = `${h}h ${m}m ${s}s`;
+},1000);
+
+// Gift locked before countdown
+function openGift(){
+  const gift = document.getElementById('gift');
+  if(!gift.classList.contains('active')) return;
+
+  gift.innerText = '??';
+  document.getElementById('giftMsg').style.display='block';
+}
+
+// Floating hearts
+const hearts = document.getElementById('hearts');
+setInterval(()=>{
+  const h = document.createElement('div');
+  h.className='heart-float';
+  h.innerText='??';
+  h.style.left=Math.random()*100+'vw';
+  hearts.appendChild(h);
+  setTimeout(()=>h.remove(),6000);
+},500);
+</script>
+
+</body>
+</html>
